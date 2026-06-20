@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<h2 class="mb-4">
+    <i class="bi bi-calendar3"></i>
+    Cuadro de Ocupación Hotelera
+</h2>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+            <a href="?mes={{ mes_anterior }}&anio={{ anio_anterior }}" class="btn btn-primary">
+                <i class="bi bi-arrow-left"></i>
+                Mes anterior
+            </a>
+
+            <h4 class="mb-0">
+                Mes {{ mes }} - {{ anio }}
+            </h4>
+
+            <a href="?mes={{ mes_siguiente }}&anio={{ anio_siguiente }}" class="btn btn-primary">
+                Mes siguiente
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <form method="get" class="row g-2">
+
+            <div class="col-md-4">
+                <select name="mes" class="form-select">
+                    {% for item in meses %}
+                        <option value="{{ item.numero }}" {% if item.numero == mes %}selected{% endif %}>
+                            {{ item.nombre }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <input type="number" name="anio" value="{{ anio }}" class="form-control">
+            </div>
+
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-success w-100">
+                    <i class="bi bi-search"></i>
+                    Ver calendario
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+
+        <div class="d-flex flex-wrap gap-3">
+
+            <span>
+                <span class="leyenda dia-libre"></span>
+                Libre
+            </span>
+
+            <span>
+                <span class="leyenda dia-reservado"></span>
+                Reservado
+            </span>
+
+            <span>
+                <span class="leyenda dia-checkin"></span>
+                Check-In
+            </span>
+
+            <span>
+                <span class="leyenda dia-limpieza"></span>
+                Limpieza
+            </span>
+
+            <span>
+                <span class="leyenda dia-mantenimiento"></span>
+                Mantenimiento
+            </span>
+
+            <span>
+                <span class="leyenda dia-cancelado"></span>
+                Cancelado
+            </span>
+
+        </div>
+
+    </div>
+</div>
+
+<div class="card shadow">
+    <div class="card-body">
+
+        <div class="tabla-ocupacion">
+
+            <table class="table table-bordered align-middle text-center">
+
+                <thead>
+                    <tr>
+                        <th class="habitacion-columna">
+                            Habitación
+                        </th>
+
+                        {% for dia in dias %}
+                            <th class="dia-columna">
+                                {{ dia.day }}
+                            </th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for fila in calendario %}
+
+                    <tr>
+
+                        <th class="habitacion-columna">
+                            Hab. {{ fila.habitacion.numero }}
+                            <br>
+                            <small>{{ fila.habitacion.tipo }}</small>
+                        </th>
+
+                        {% for item in fila.dias %}
+
+                            <td class="celda-dia {{ item.clase }}">
+
+    {% if item.reserva_id %}
+
+        <a
+            href="{% url 'detalle_reserva' item.reserva_id %}"
+            class="link-reserva"
+        >
+            {{ item.texto|truncatechars:8 }}
+        </a>
+
+    {% elif item.texto %}
+
+        <span>
+            {{ item.texto|truncatechars:8 }}
+        </span>
+
+    {% endif %}
+
+</td>
+
+                        {% endfor %}
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="32" class="text-center">
+                            No hay habitaciones registradas.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

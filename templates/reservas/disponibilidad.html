@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<h2 class="mb-4">
+    Disponibilidad de Habitaciones
+</h2>
+
+<div class="card shadow mb-4">
+
+    <div class="card-body">
+
+        <form method="GET">
+
+            <div class="row">
+
+                <div class="col-md-3">
+                    <label>Check In</label>
+                    <input
+                        type="date"
+                        name="check_in"
+                        class="form-control"
+                        value="{{ check_in }}">
+                </div>
+
+                <div class="col-md-3">
+                    <label>Check Out</label>
+                    <input
+                        type="date"
+                        name="check_out"
+                        class="form-control"
+                        value="{{ check_out }}">
+                </div>
+
+                <div class="col-md-2">
+                    <label>Pax</label>
+                    <input
+                        type="number"
+                        name="pax"
+                        class="form-control"
+                        value="{{ pax }}">
+                </div>
+
+                <div class="col-md-2 d-flex align-items-end">
+
+                    <button class="btn btn-success w-100">
+
+                        Buscar
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div class="row">
+
+{% for habitacion in habitaciones %}
+
+<div class="col-md-4 mb-4">
+
+    <div class="card shadow h-100">
+
+        <div class="card-body">
+
+            <h4>
+
+                Habitación {{ habitacion.numero }}
+
+            </h4>
+
+            <p>
+
+                <strong>Tipo:</strong>
+                {{ habitacion.tipo }}
+
+            </p>
+
+            <p>
+
+                <strong>Acomodación:</strong>
+                {{ habitacion.acomodacion }}
+
+            </p>
+
+            <p>
+
+                <strong>Capacidad:</strong>
+                {{ habitacion.capacidad_pax }} Pax
+
+            </p>
+
+            <p>
+
+                <strong>Precio:</strong>
+                ${{ habitacion.precio }}
+
+            </p>
+
+            <span class="badge bg-success">
+
+                Disponible
+
+            </span>
+
+            <br><br>
+
+            <a
+                href="{% url 'crear_reserva' %}?habitacion={{ habitacion.id }}&check_in={{ check_in }}&check_out={{ check_out }}"
+                class="btn btn-primary w-100">
+
+                Reservar
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<div class="alert alert-warning">
+
+    No hay habitaciones disponibles.
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,199 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<div class="titulo-hotel">
+    <h1>HOTEL ALHAMBRA</h1>
+    <div class="linea-dorada"></div>
+    
+</div>
+
+<div class="row g-4 mb-4">
+
+    <div class="col-lg-3 col-md-6">
+        <div class="card dashboard-card text-center h-100">
+            <div class="card-body">
+                <i class="bi bi-door-open text-warning"></i>
+                <h6 class="mt-3">Habitaciones</h6>
+                <h2>{{ total_habitaciones }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        <div class="card dashboard-card text-center h-100">
+            <div class="card-body">
+                <i class="bi bi-people text-primary"></i>
+                <h6 class="mt-3">Clientes</h6>
+                <h2>{{ total_clientes }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        <div class="card dashboard-card text-center h-100">
+            <div class="card-body">
+                <i class="bi bi-calendar-check text-success"></i>
+                <h6 class="mt-3">Reservas</h6>
+                <h2>{{ total_reservas }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        <div class="card dashboard-card text-center h-100">
+            <div class="card-body">
+                <i class="bi bi-house-check text-danger"></i>
+                <h6 class="mt-3">Disponibles</h6>
+                <h2>{{ disponibles }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<hr>
+
+<h4 class="mb-3">
+    <i class="bi bi-house-door"></i>
+    Estado de Habitaciones
+</h4>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-lg-3 col-md-6">
+        <div class="alert alert-success shadow-sm">
+            Disponibles<br>
+            <strong>{{ disponibles }}</strong>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        <div class="alert alert-danger shadow-sm">
+            Ocupadas<br>
+            <strong>{{ ocupadas }}</strong>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        <div class="alert alert-warning shadow-sm">
+            Limpieza<br>
+            <strong>{{ limpieza }}</strong>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        <div class="alert alert-secondary shadow-sm">
+            Mantenimiento<br>
+            <strong>{{ mantenimiento }}</strong>
+        </div>
+    </div>
+
+</div>
+
+<hr>
+
+<h4 class="mb-4">
+    <i class="bi bi-lightning-charge-fill"></i>
+    Accesos rápidos
+</h4>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-lg-3 col-md-6">
+        <a href="/reservas/crear/" class="btn btn-success w-100 p-4">
+            <i class="bi bi-calendar-plus fs-2"></i>
+            <br><br>
+            Nueva Reserva
+        </a>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        <a href="/reservas/disponibilidad/" class="btn btn-primary w-100 p-4">
+            <i class="bi bi-search fs-2"></i>
+            <br><br>
+            Disponibilidad
+        </a>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        <a href="/habitaciones/mapa/" class="btn btn-warning w-100 p-4">
+            <i class="bi bi-grid fs-2"></i>
+            <br><br>
+            Room Rack
+        </a>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        <a href="/reportes/ocupacion/" class="btn btn-info text-white w-100 p-4">
+            <i class="bi bi-bar-chart fs-2"></i>
+            <br><br>
+            Reportes
+        </a>
+    </div>
+
+</div>
+
+<hr>
+
+<div class="card shadow">
+
+    <div class="card-header bg-white">
+        <h4 class="mb-0">
+            <i class="bi bi-clock-history"></i>
+            Últimas Reservas
+        </h4>
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Cliente</th>
+                    <th>Habitación</th>
+                    <th>Check In</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for reserva in ultimas %}
+                <tr>
+                    <td>{{ reserva.id }}</td>
+                    <td>{{ reserva.cliente }}</td>
+                    <td>{{ reserva.habitacion }}</td>
+                    <td>{{ reserva.check_in }}</td>
+                    <td>
+                        {% if reserva.estado == "Reservado" %}
+                            <span class="badge bg-primary">Reservado</span>
+                        {% elif reserva.estado == "Check-In" %}
+                            <span class="badge bg-success">Check-In</span>
+                        {% elif reserva.estado == "Check-Out" %}
+                            <span class="badge bg-secondary">Check-Out</span>
+                        {% elif reserva.estado == "Cancelado" %}
+                            <span class="badge bg-danger">Cancelado</span>
+                        {% elif reserva.estado == "No Show" %}
+                            <span class="badge bg-dark">No Show</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">{{ reserva.estado }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center">
+                        No hay reservas registradas.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+
+{% endblock %}

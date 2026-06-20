@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reporte de Ventas</title>
+</head>
+<body>
+
+    <h1>Reporte de Ventas</h1>
+
+    <table border="1">
+
+        <tr>
+            <th>Reserva</th>
+            <th>Cliente</th>
+            <th>Habitación</th>
+            <th>Check In</th>
+            <th>Check Out</th>
+        </tr>
+
+        {% for reserva in reservas %}
+
+        <tr>
+            <td>{{ reserva.id }}</td>
+            <td>{{ reserva.cliente }}</td>
+            <td>{{ reserva.habitacion }}</td>
+            <td>{{ reserva.check_in }}</td>
+            <td>{{ reserva.check_out }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <h2>
+        Total Ventas:
+        $ {{ total_ventas }}
+    </h2>
+
+</body>
+</html>

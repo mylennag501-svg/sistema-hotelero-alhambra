@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reporte de Camarería</title>
+</head>
+<body>
+
+<h1>Reporte de Camarería</h1>
+
+<table border="1">
+
+    <tr>
+        <th>Número</th>
+        <th>Tipo</th>
+        <th>Acomodación</th>
+        <th>Estado</th>
+    </tr>
+
+    {% for habitacion in habitaciones %}
+
+    <tr>
+        <td>{{ habitacion.numero }}</td>
+        <td>{{ habitacion.tipo }}</td>
+        <td>{{ habitacion.acomodacion }}</td>
+        <td>{{ habitacion.estado }}</td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="4">
+            No hay habitaciones pendientes de limpieza
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

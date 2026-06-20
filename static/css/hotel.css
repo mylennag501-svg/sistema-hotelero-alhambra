@@ -1,0 +1,684 @@
+/* ==========================================================
+   SISTEMA HOTELERO ALHAMBRA
+   Diseño General
+========================================================== */
+
+body{
+    background-image:url("/static/img/marmol.jpg");
+    background-size:cover;
+    background-attachment:fixed;
+    background-position:center;
+
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    color:#463c36;
+}
+/*==============================
+SIDEBAR
+==============================*/
+
+.sidebar{
+    background:#3c2f28;
+    min-height:100vh;
+    padding:25px;
+    box-shadow:4px 0 15px rgba(0,0,0,.08);
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.logo h2{
+    color:#d4af37;
+    font-weight:bold;
+    letter-spacing:3px;
+    margin-bottom:5px;
+}
+
+.logo p{
+    color:#eee;
+    font-size:14px;
+}
+
+/*==============================
+MENU
+==============================*/
+
+.menu-link{
+    display:block;
+    color:#f5f5f5;
+    text-decoration:none;
+    padding:14px 18px;
+    margin-bottom:10px;
+    border-radius:14px;
+    transition:.3s;
+    font-size:16px;
+}
+
+.menu-link i{
+    margin-right:10px;
+    font-size:18px;
+}
+
+.menu-link:hover{
+    background:#d4af37;
+    color:#3c2f28;
+    transform:translateX(5px);
+}
+
+/*==============================
+CONTENIDO
+==============================*/
+
+.contenido{
+    padding:30px;
+}
+
+/*==============================
+NAVBAR
+==============================*/
+
+.navbar{
+    border-radius:18px;
+    background:white !important;
+    box-shadow:0 8px 18px rgba(0,0,0,.08);
+}
+
+.navbar-brand{
+    font-weight:bold;
+    color:#4d4038 !important;
+}
+
+/*==============================
+TITULOS
+==============================*/
+
+h2,h3,h4{
+    color:#4d4038;
+    font-weight:700;
+}
+
+/*==============================
+CARDS
+==============================*/
+
+.card{
+    border:none;
+    border-radius:20px;
+    background:white;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 18px 30px rgba(0,0,0,.12);
+}
+
+.card-header{
+    background:white;
+    border-bottom:1px solid #ececec;
+}
+
+/* Dashboard */
+
+.dashboard-card{
+    border:2px solid #d4af37;
+    border-radius:18px;
+    background:white;
+    text-align:center;
+    padding:25px;
+}
+
+.dashboard-card i{
+    font-size:45px;
+    color:#d4af37;
+}
+
+.dashboard-card h2{
+    font-size:38px;
+    font-weight:bold;
+}
+
+/*==============================
+BOTONES
+==============================*/
+
+.btn{
+    border-radius:12px;
+}
+
+.btn-primary{
+    background:#b88a44;
+    border:none;
+}
+
+.btn-primary:hover{
+    background:#9d7436;
+}
+
+.btn-success{
+    background:#6d8a56;
+    border:none;
+}
+
+.btn-success:hover{
+    background:#587144;
+}
+
+.btn-warning{
+    background:#d9b96f;
+    border:none;
+    color:white;
+}
+
+.btn-warning:hover{
+    background:#c39d52;
+}
+
+.btn-danger{
+    background:#b85c55;
+    border:none;
+}
+
+.btn-danger:hover{
+    background:#9e433c;
+}
+
+.btn-info{
+    background:#8e7d67;
+    border:none;
+}
+
+.btn-info:hover{
+    background:#776753;
+}
+
+/*==============================
+TABLAS
+==============================*/
+
+.table{
+    border-radius:18px;
+    overflow:hidden;
+    background:white;
+}
+
+.table thead{
+    background:#4e3b31;
+    color:white;
+}
+
+.table-hover tbody tr{
+    transition:.25s;
+}
+
+.table-hover tbody tr:hover{
+    background:#f8f2e8;
+}
+
+.badge{
+    padding:8px 15px;
+    border-radius:30px;
+    font-size:14px;
+}
+
+.btn-sm{
+    min-width:80px;
+    height:40px;
+    border-radius:10px;
+}
+/*==============================
+FORMULARIOS
+==============================*/
+
+.form-control,
+.form-select{
+    border-radius:12px;
+    border:1px solid #dcdcdc;
+}
+
+.form-control:focus,
+.form-select:focus{
+    border-color:#d4af37;
+    box-shadow:0 0 0 .2rem rgba(212,175,55,.20);
+}
+
+.input-group-text{
+    border-radius:12px 0 0 12px;
+    background:#f7f3ee;
+}
+
+/* ==========================================================
+LOGIN
+========================================================== */
+
+.login-body{
+    background:linear-gradient(135deg,#efe7dc,#d8c2a7);
+    min-height:100vh;
+}
+
+.login-card{
+    border:none;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 20px 45px rgba(0,0,0,.20);
+}
+
+/* Imagen izquierda */
+
+.login-image{
+    background-image:url("/static/img/login.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    min-height:650px;
+    position:relative;
+}
+
+/* Capa oscura */
+
+.login-image .overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.45);
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    color:white;
+
+    padding:40px;
+}
+
+.login-image h1{
+    font-size:58px;
+    font-weight:bold;
+    letter-spacing:5px;
+    color:white;
+}
+
+.login-image h2{
+    font-size:42px;
+    color:#f6d77d;
+    margin-top:10px;
+    margin-bottom:20px;
+}
+
+.login-image p{
+    font-size:22px;
+    color:white;
+}
+
+/* Formulario */
+
+.login-form{
+    background:white;
+    min-height:650px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+
+    padding:60px;
+}
+
+.login-form h2{
+    font-size:40px;
+    font-weight:bold;
+    color:#4d4038;
+}
+
+.login-form p{
+    color:#888;
+    margin-bottom:30px;
+}
+
+.login-form .form-control{
+    height:52px;
+    border-radius:12px;
+}
+
+.login-form .input-group-text{
+    background:#f5f2ed;
+}
+
+.login-form .btn{
+    height:52px;
+    font-size:18px;
+    font-weight:600;
+}
+
+/* ==========================================================
+ALERTAS
+========================================================== */
+
+.alert{
+    border:none;
+    border-radius:15px;
+}
+
+.alert-success{
+    background:#dff3dc;
+}
+
+.alert-danger{
+    background:#f6d8d6;
+}
+
+.alert-warning{
+    background:#f9edcf;
+}
+
+.alert-secondary{
+    background:#ece7df;
+}
+
+/* ==========================================================
+SCROLL
+========================================================== */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#c8a866;
+    border-radius:20px;
+}
+
+/* ==========================================================
+EFECTOS
+========================================================== */
+
+.card,
+.btn,
+.menu-link{
+    transition:.30s ease;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+/* ==========================================================
+RESPONSIVE
+========================================================== */
+
+@media(max-width:992px){
+
+    .sidebar{
+        min-height:auto;
+    }
+
+    .contenido{
+        padding:15px;
+    }
+
+    .login-image{
+        display:none;
+    }
+
+    .login-form{
+        min-height:auto;
+        padding:40px;
+    }
+
+    .dashboard-card{
+        margin-bottom:20px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    h2{
+        font-size:28px;
+    }
+
+    .navbar-brand{
+        font-size:18px;
+    }
+
+    .menu-link{
+        font-size:15px;
+    }
+
+    .table{
+        font-size:14px;
+    }
+
+}
+
+/* ==========================================================
+ROOM RACK
+========================================================== */
+
+.room-card{
+    border:2px solid #d4af37;
+    border-radius:18px;
+    text-align:center;
+    padding:20px;
+    background:white;
+}
+
+.room-card h4{
+    font-weight:bold;
+}
+
+.room-disponible{
+    border-left:8px solid #198754;
+}
+
+.room-ocupada{
+    border-left:8px solid #dc3545;
+}
+
+.room-limpieza{
+    border-left:8px solid #ffc107;
+}
+
+.room-mantenimiento{
+    border-left:8px solid #6c757d;
+}
+
+/* ==========================================================
+FOOTER
+========================================================== */
+
+.footer{
+    text-align:center;
+    color:#888;
+    padding:20px;
+    margin-top:40px;
+    font-size:14px;
+}
+
+/* ==========================================================
+CUADRO DE OCUPACION TIPO CALENDARIO
+========================================================== */
+
+.tabla-ocupacion{
+    overflow-x:auto;
+    width:100%;
+}
+
+.tabla-ocupacion table{
+    min-width:1200px;
+    font-size:13px;
+}
+
+.habitacion-columna{
+    min-width:150px;
+    background:#4e3b31 !important;
+    color:white !important;
+    position:sticky;
+    left:0;
+    z-index:2;
+}
+
+.dia-columna{
+    min-width:45px;
+    background:#d4af37 !important;
+    color:#3c2f28 !important;
+    font-weight:bold;
+}
+
+.celda-dia{
+    height:45px;
+    min-width:45px;
+    font-size:11px;
+    padding:3px !important;
+    border:1px solid #ddd !important;
+}
+
+.dia-libre{
+    background:white !important;
+}
+
+.dia-reservado{
+    background:#8fd19e !important;
+    color:#1f5130 !important;
+}
+
+.dia-checkin{
+    background:#d7a184 !important;
+    color:#3c2f28 !important;
+}
+
+.dia-checkout{
+    background:#b8b8b8 !important;
+    color:white !important;
+}
+
+.dia-limpieza{
+    background:#ffe08a !important;
+    color:#5c4700 !important;
+}
+
+.dia-mantenimiento{
+    background:#6c757d !important;
+    color:white !important;
+}
+
+.dia-cancelado{
+    background:#f1a1a8 !important;
+    color:#721c24 !important;
+}
+
+.leyenda{
+    display:inline-block;
+    width:22px;
+    height:22px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    vertical-align:middle;
+    margin-right:6px;
+}
+
+
+/* ============================
+DISEÑO PREMIUM HOTEL ALHAMBRA
+============================ */
+
+.titulo-hotel{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.titulo-hotel h1{
+    color:#b88a2e;
+    font-size:48px;
+    font-weight:800;
+    letter-spacing:4px;
+    font-family:Georgia, 'Times New Roman', serif;
+}
+
+.titulo-hotel p{
+    color:#4d4038;
+    font-size:22px;
+    font-family:Georgia, 'Times New Roman', serif;
+}
+
+.linea-dorada{
+    width:260px;
+    height:3px;
+    background:#d4af37;
+    margin:12px auto;
+    border-radius:20px;
+}
+
+/* Tarjetas principales */
+
+.dashboard-card{
+    border:1px solid #d4af37;
+    background:rgba(255,255,255,0.88);
+    backdrop-filter:blur(6px);
+    border-radius:22px;
+    box-shadow:0 18px 35px rgba(80,60,40,.16);
+}
+
+.dashboard-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 22px 40px rgba(80,60,40,.22);
+}
+
+.dashboard-card i{
+    background:#fff1c9;
+    color:#b88a2e !important;
+    width:78px;
+    height:78px;
+    border-radius:50%;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-size:38px !important;
+}
+
+.dashboard-card h6{
+    font-family:Georgia, 'Times New Roman', serif;
+    color:#3c2f28;
+    font-size:18px;
+}
+
+.dashboard-card h2{
+    color:#b88a2e;
+    font-size:42px;
+    font-weight:bold;
+}
+
+/* Cuadros estado elegantes */
+
+.alert-success{
+    background:#eaf8ee !important;
+    border:1px solid #b8dfc4 !important;
+    color:#28633b;
+}
+
+.alert-danger{
+    background:#fde9e9 !important;
+    border:1px solid #efb8b8 !important;
+    color:#9e3030;
+}
+
+.alert-warning{
+    background:#fff3cd !important;
+    border:1px solid #e7c66a !important;
+    color:#7a5a00;
+}
+
+.alert-secondary{
+    background:#eee8df !important;
+    border:1px solid #d3c6b8 !important;
+    color:#51463d;
+}
+
+.alert{
+    min-height:95px;
+    border-radius:20px;
+    font-size:17px;
+    padding:22px;
+}

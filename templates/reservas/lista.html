@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2 class="mb-0">
+        <i class="bi bi-calendar-check"></i>
+        Gestión de Reservas
+    </h2>
+
+    <a href="{% url 'crear_reserva' %}" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i>
+        Nueva Reserva
+    </a>
+
+</div>
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <table class="table table-hover table-striped align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Cliente</th>
+                    <th>Habitación</th>
+                    <th>Check In</th>
+                    <th>Check Out</th>
+                    <th>Estado</th>
+                    <th>Pax</th>
+                    <th>Editar</th>
+                    <th>Eliminar</th>
+                    <th>Operación Hotelera</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for reserva in reservas %}
+
+                <tr>
+
+                    <td>{{ reserva.id }}</td>
+
+                    <td>{{ reserva.cliente }}</td>
+
+                    <td>{{ reserva.habitacion }}</td>
+
+                    <td>{{ reserva.check_in }}</td>
+
+                    <td>{{ reserva.check_out }}</td>
+
+                    <td>
+
+                        {% if reserva.estado == 'Reservado' %}
+
+                            <span class="badge bg-success">
+                                {{ reserva.estado }}
+                            </span>
+
+                        {% elif reserva.estado == 'Check-In' %}
+
+                            <span class="badge bg-primary">
+                                {{ reserva.estado }}
+                            </span>
+
+                        {% elif reserva.estado == 'Check-Out' %}
+
+                            <span class="badge bg-secondary">
+                                {{ reserva.estado }}
+                            </span>
+
+                        {% elif reserva.estado == 'Cancelado' %}
+
+                            <span class="badge bg-danger">
+                                {{ reserva.estado }}
+                            </span>
+
+                        {% elif reserva.estado == 'No Show' %}
+
+                            <span class="badge bg-warning text-dark">
+                                {{ reserva.estado }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>{{ reserva.no_pax }}</td>
+
+                    <td>
+
+                        <a href="{% url 'editar_reserva' reserva.id %}"
+                           class="btn btn-warning btn-sm">
+
+                            <i class="bi bi-pencil-square"></i>
+
+                            Editar
+
+                        </a>
+
+                    </td>
+
+                    <td>
+
+                        <a href="{% url 'eliminar_reserva' reserva.id %}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('¿Desea eliminar esta reserva?')">
+
+                            <i class="bi bi-trash"></i>
+
+                            Eliminar
+
+                        </a>
+
+                    </td>
+
+                    <td>
+
+                        {% if reserva.estado == 'Reservado' %}
+
+                            <a href="{% url 'checkin_reserva' reserva.id %}"
+                               class="btn btn-primary btn-sm">
+
+                                <i class="bi bi-box-arrow-in-right"></i>
+
+                                Check-In
+
+                            </a>
+
+                        {% elif reserva.estado == 'Check-In' %}
+
+                            <a href="{% url 'checkout_reserva' reserva.id %}"
+                               class="btn btn-success btn-sm">
+
+                                <i class="bi bi-box-arrow-right"></i>
+
+                                Check-Out
+
+                            </a>
+
+                        {% elif reserva.estado == 'Check-Out' %}
+
+                            <span class="badge bg-dark">
+                                Finalizada
+                            </span>
+
+                        {% elif reserva.estado == 'Cancelado' %}
+
+                            <span class="badge bg-danger">
+                                Cancelada
+                            </span>
+
+                        {% elif reserva.estado == 'No Show' %}
+
+                            <span class="badge bg-warning text-dark">
+                                No Show
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="10" class="text-center">
+
+                        No existen reservas registradas.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

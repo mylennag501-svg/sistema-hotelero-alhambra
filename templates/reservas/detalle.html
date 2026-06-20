@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<div class="card shadow">
+
+```
+<div class="card-header">
+
+    <h3>
+        <i class="bi bi-journal-text"></i>
+        Detalle de Reserva #{{ reserva.id }}
+    </h3>
+
+</div>
+
+<div class="card-body">
+
+    <div class="row">
+
+        <div class="col-md-6 mb-3">
+            <strong>Cliente:</strong>
+            <br>
+            {{ reserva.cliente }}
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <strong>Habitación:</strong>
+            <br>
+            {{ reserva.habitacion.numero }}
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <strong>Check In</strong>
+            <br>
+            {{ reserva.check_in }}
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <strong>Check Out</strong>
+            <br>
+            {{ reserva.check_out }}
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <strong>Estado</strong>
+            <br>
+            {{ reserva.estado }}
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <strong>Huéspedes</strong>
+            <br>
+            {{ reserva.no_pax }}
+        </div>
+
+        <hr>
+
+        <div class="col-md-4 mb-3">
+            <strong>Valor Reserva</strong>
+            <br>
+            $ {{ reserva.valor_reserva }}
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <strong>Abono</strong>
+            <br>
+            $ {{ reserva.abono }}
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <strong>Saldo Pendiente</strong>
+            <br>
+            $ {{ reserva.saldo }}
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <strong>Método de Pago</strong>
+            <br>
+            {{ reserva.metodo_pago }}
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <strong>Observaciones</strong>
+            <br>
+            {{ reserva.observaciones|default:"Sin observaciones" }}
+        </div>
+
+        {% if reserva.comprobante_pago %}
+
+        <div class="col-md-12 mb-3">
+
+            <strong>Comprobante</strong>
+
+            <br><br>
+
+            <a
+                href="{{ reserva.comprobante_pago.url }}"
+                target="_blank"
+                class="btn btn-info"
+            >
+                Ver comprobante
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <hr>
+
+    <a
+        href="{% url 'editar_reserva' reserva.id %}"
+        class="btn btn-warning"
+    >
+        ✏️ Editar Reserva
+    </a>
+
+    <a
+        href="{% url 'lista_reservas' %}"
+        class="btn btn-secondary"
+    >
+        Volver
+    </a>
+
+</div>
+```
+
+</div>
+
+{% endblock %}

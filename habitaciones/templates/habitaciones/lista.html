@@ -1,0 +1,156 @@
+```html
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>
+
+        <i class="bi bi-door-open-fill text-warning"></i>
+
+        Habitaciones
+
+    </h2>
+
+    <a href="/habitaciones/crear/" class="btn btn-primary">
+
+        <i class="bi bi-plus-circle"></i>
+
+        Nueva Habitación
+
+    </a>
+
+</div>
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <table class="table table-hover table-striped align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>Número</th>
+
+                    <th>Tipo</th>
+
+                    <th>Capacidad</th>
+
+                    <th>Precio</th>
+
+                    <th>Estado</th>
+
+                    <th width="170">
+
+                        Acciones
+
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for h in habitaciones %}
+
+                <tr>
+
+                    <td>{{ h.numero }}</td>
+
+                    <td>{{ h.tipo }}</td>
+
+                    <td>{{ h.capacidad_pax }}</td>
+
+<td class="precio">
+
+    $ {{ h.precio }}
+
+</td>
+
+                    <td>
+
+                        {% if h.estado == "Disponible" %}
+
+                            <span class="badge bg-success">
+
+                                Disponible
+
+                            </span>
+
+                        {% elif h.estado == "Ocupada" %}
+
+                            <span class="badge bg-danger">
+
+                                Ocupada
+
+                            </span>
+
+                        {% elif h.estado == "Limpieza" %}
+
+                            <span class="badge bg-warning text-dark">
+
+                                Limpieza
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-secondary">
+
+                                {{ h.estado }}
+
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <a href="{% url 'editar_habitacion' h.id %}"
+                           class="btn btn-warning btn-sm">
+
+                            <i class="bi bi-pencil-square"></i>
+
+                        </a>
+
+                        <a href="{% url 'eliminar_habitacion' h.id %}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('¿Eliminar esta habitación?')">
+
+                            <i class="bi bi-trash"></i>
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            {% empty %}
+
+                <tr>
+
+                    <td colspan="6" class="text-center">
+
+                        No hay habitaciones registradas.
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
+```

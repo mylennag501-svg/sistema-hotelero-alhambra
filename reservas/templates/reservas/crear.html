@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<div class="card shadow">
+
+```
+<div class="card-header">
+
+    <h3 class="mb-0">
+        <i class="bi bi-calendar-plus"></i>
+        Crear Reserva
+    </h3>
+
+</div>
+
+<div class="card-body">
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Cliente</label>
+                {{ form.cliente }}
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Habitación</label>
+                {{ form.habitacion }}
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <label class="form-label">Check In</label>
+                {{ form.check_in }}
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <label class="form-label">Check Out</label>
+                {{ form.check_out }}
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <label class="form-label">Estado</label>
+                {{ form.estado }}
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <label class="form-label">Pax</label>
+                {{ form.no_pax }}
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Valor Reserva</label>
+                {{ form.valor_reserva }}
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Abono</label>
+                {{ form.abono }}
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Método de Pago</label>
+                {{ form.metodo_pago }}
+            </div>
+
+            <div class="col-md-12 mb-3">
+                <label class="form-label">
+                    Comprobante de Pago
+                </label>
+
+                {{ form.comprobante_pago }}
+            </div>
+
+            <div class="col-md-12 mb-3">
+                <label class="form-label">
+                    Observaciones
+                </label>
+
+                {{ form.observaciones }}
+            </div>
+
+        </div>
+
+        <hr>
+
+        <button type="submit" class="btn btn-success">
+            <i class="bi bi-save"></i>
+            Guardar Reserva
+        </button>
+
+        <a href="{% url 'lista_reservas' %}" class="btn btn-secondary">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>
+```
+
+</div>
+
+{% endblock %}

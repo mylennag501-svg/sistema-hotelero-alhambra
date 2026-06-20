@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cuadro de Ocupación</title>
+</head>
+<body>
+
+<h1>Cuadro de Ocupación Hotelera</h1>
+
+<table border="1">
+
+    <tr>
+        <th>Habitación</th>
+        <th>Tipo</th>
+        <th>Acomodación</th>
+        <th>Capacidad</th>
+        <th>Estado</th>
+    </tr>
+
+    {% for habitacion in habitaciones %}
+
+    <tr>
+
+        <td>{{ habitacion.numero }}</td>
+
+        <td>{{ habitacion.tipo }}</td>
+
+        <td>{{ habitacion.acomodacion }}</td>
+
+        <td>{{ habitacion.capacidad_pax }}</td>
+
+        <td>{{ habitacion.estado }}</td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+</body>
+</html>
